@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./ui";
+import { MobileNavMenu } from "./MobileNavMenu";
 
 const links = [
   { href: "/browse", label: "Browse programs", key: "browse" },
@@ -18,10 +19,10 @@ export function SiteHeader({
 }) {
   return (
     <header
-      className={`w-full bg-white ${bordered ? "border-b border-[#e0e0e0]" : ""}`}
+      className={`relative w-full bg-white ${bordered ? "border-b border-[#e0e0e0]" : ""}`}
     >
-      <div className="mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-6">
-        <Link href="/" className="relative h-[60px] w-[130px] shrink-0">
+      <div className="mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between px-4 sm:px-6">
+        <Link href="/" className="relative h-[60px] w-[110px] shrink-0 sm:w-[130px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/logo-raising-co-kids.png"
@@ -30,8 +31,11 @@ export function SiteHeader({
           />
         </Link>
 
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-10 pl-8 lg:justify-between lg:pl-16">
-          <nav className="hidden items-center gap-10 text-base text-[#1d1d1d] md:flex">
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-10 pl-4 min-[960px]:justify-between min-[960px]:pl-16">
+          <nav
+            aria-label="Main"
+            className="hidden items-center gap-10 text-base text-[#1d1d1d] min-[960px]:flex"
+          >
             {links.map((link) =>
               active === link.key ? (
                 <span
@@ -52,23 +56,29 @@ export function SiteHeader({
             )}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-6">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-6">
             {showQuickApply ? (
               <Link
                 href="/apply"
-                className="rounded-[6px] bg-[#363a61] px-4 py-2.5 text-sm text-white hover:bg-[#2b2e4e]"
+                className="hidden rounded-[6px] bg-[#363a61] px-4 py-2.5 text-sm text-white hover:bg-[#2b2e4e] sm:inline-block"
               >
                 Apply now
               </Link>
             ) : null}
             <button
               type="button"
+              aria-label="Language: English"
               className="flex items-center gap-2 rounded-[4px] p-2 text-[15px] text-[#1d1d1d]"
             >
               <Icon name="icon-language.svg" size={20} />
-              English
+              <span className="hidden sm:inline">English</span>
               <Icon name="icon-chevron-down.svg" size={20} />
             </button>
+            <MobileNavMenu
+              links={links}
+              active={active}
+              showQuickApply={showQuickApply}
+            />
           </div>
         </div>
       </div>
