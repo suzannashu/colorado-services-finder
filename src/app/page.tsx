@@ -62,7 +62,7 @@ function ArrowCta({ children }: { children: React.ReactNode }) {
 
 function PrimaryActions() {
   return (
-    <div className="flex items-center gap-10">
+    <div className="flex flex-col gap-4 self-stretch min-[600px]:flex-row min-[600px]:items-center min-[600px]:gap-10 min-[600px]:self-auto">
       <Button href="/eligibility" variant="navy" className="leading-4">
         Check what I qualify for
         <Icon name="icon-east-white.svg" size={20} />
@@ -84,13 +84,13 @@ export default function HomePage() {
           alt=""
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
         />
-        <div className="relative mx-auto flex h-[459px] w-full max-w-[1440px] items-start px-32 py-12">
-          <div className="flex w-[584px] flex-col gap-8 text-[#363a61]">
+        <div className="relative mx-auto flex w-full max-w-[1440px] items-start px-6 py-10 min-[600px]:h-[459px] min-[600px]:px-12 min-[600px]:py-12 min-[960px]:px-32">
+          <div className="flex w-full max-w-[584px] flex-col gap-8 text-[#363a61]">
             <div className="flex flex-col gap-2">
-              <p className="w-[567px] text-base leading-[normal] font-black tracking-[2.56px]">
+              <p className="max-w-[567px] text-sm leading-[normal] font-black tracking-[2.56px] min-[600px]:text-base">
                 ONE APPLICATION, MANY PROGRAMS
               </p>
-              <h1 className="w-[498px] font-heavy text-[40px] leading-[normal]">
+              <h1 className="max-w-[498px] font-heavy text-[32px] leading-[normal] text-balance min-[600px]:text-[40px]">
                 Support for your family, all in one place
               </h1>
               <p className="text-lg leading-[normal]">
@@ -101,7 +101,7 @@ export default function HomePage() {
               </p>
             </div>
             <PrimaryActions />
-            <div className="flex items-center gap-10 text-sm leading-4 font-black">
+            <div className="flex flex-col items-start gap-4 text-sm leading-4 font-black min-[600px]:flex-row min-[600px]:flex-wrap min-[600px]:items-center min-[600px]:gap-x-10">
               <span className="flex items-center gap-2">
                 <Icon name="hifi-icon-watch.svg" /> Takes about 5 minutes
               </span>
@@ -116,15 +116,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="flex flex-col items-center py-[60px]">
-        <div className="flex w-[1160px] flex-col gap-10 text-[#363a61]">
+      <section className="flex flex-col items-center px-6 py-10 min-[600px]:py-[60px]">
+        <div className="flex w-full max-w-[1160px] flex-col gap-10 text-[#363a61]">
           <div className="flex flex-col gap-2">
-            <h2 className="font-heavy text-2xl leading-[normal]">Three ways to get started</h2>
+            <h2 className="font-heavy text-2xl leading-[normal] text-balance">Three ways to get started</h2>
             <p className="text-lg leading-6">
               Clear next steps, wherever you are in the process.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 gap-6 min-[960px]:grid-cols-3 min-[960px]:gap-12">
             {startCards.map((card) => (
               <div
                 key={card.title}
@@ -144,11 +144,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="flex flex-col items-center py-[60px]">
-        <div className="flex w-[1160px] flex-col gap-10 text-[#363a61]">
-          <div className="flex items-center justify-between gap-10">
+      <section className="flex flex-col items-center px-6 py-10 min-[600px]:py-[60px]">
+        <div className="flex w-full max-w-[1160px] flex-col gap-10 text-[#363a61]">
+          <div className="flex flex-col items-start gap-4 min-[600px]:flex-row min-[600px]:items-center min-[600px]:justify-between min-[600px]:gap-10">
             <div className="flex flex-col gap-2">
-              <h2 className="font-heavy text-2xl leading-[normal]">Programs families rely on</h2>
+              <h2 className="font-heavy text-2xl leading-[normal] text-balance">Programs families rely on</h2>
               <p className="text-lg leading-6">
                 A quick look at a few of the programs you can apply to here.
               </p>
@@ -158,7 +158,7 @@ export default function HomePage() {
               <Icon name="hifi-icon-east-navy-sm.svg" size={16} />
             </Button>
           </div>
-          <div className="grid grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 gap-6 min-[960px]:grid-cols-3 min-[960px]:gap-12">
             {programCards.map((card) => (
               <Link
                 key={card.title}
@@ -181,10 +181,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="flex justify-center py-[60px]">
-        <div className="flex w-[1170px] flex-col items-center gap-6 rounded-2xl bg-[#f2c679] p-12 text-center text-[#363a61]">
+      <section className="flex justify-center px-6 py-10 min-[600px]:py-[60px]">
+        <div className="flex w-full max-w-[1170px] flex-col items-center gap-6 rounded-2xl bg-[#f2c679] px-6 py-10 text-center text-[#363a61] min-[600px]:p-12">
           <div className="flex flex-col gap-2">
-            <h2 className="font-heavy text-2xl leading-[normal]">
+            <h2 className="font-heavy text-2xl leading-[normal] text-balance">
               Not sure where to begin? Let&apos;s find out together.
             </h2>
             <p className="text-lg leading-[normal]">

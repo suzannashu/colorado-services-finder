@@ -8,17 +8,17 @@ const steps = [
 export function Stepper({ current }: { current: 1 | 2 | 3 | 4 }) {
   return (
     <div className="relative mb-6 h-[109px] w-full max-w-[870px]">
-      <div className="absolute left-[70px] right-[70px] top-[30px] flex items-center">
+      <div className="absolute left-9 right-9 top-[30px] flex items-center sm:left-[70px] sm:right-[70px]">
         {[0, 1, 2].map((i) => (
           <div key={i} className="h-px flex-1 bg-[#e0e0e0]" />
         ))}
       </div>
-      <div className="relative z-10 flex justify-between px-[58px] pt-[18px]">
+      <div className="relative z-10 flex justify-between pt-[18px] sm:px-[58px]">
         {steps.map((step) => {
           const done = step.n < current;
           const active = step.n === current;
           return (
-            <div key={step.n} className="flex w-24 flex-col items-center">
+            <div key={step.n} className="flex w-[72px] flex-col items-center sm:w-24">
               <div
                 className={`flex size-6 items-center justify-center rounded-full text-sm text-white ${
                   done

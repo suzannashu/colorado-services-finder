@@ -16,10 +16,10 @@ function ChildRow({
   onRemove: () => void;
 }) {
   return (
-    <div className="flex items-center justify-between border border-[#e0e0e0] p-4">
-      <div className="flex items-center gap-6">
-        <span className="font-heavy text-lg text-black">{label}</span>
-        <div className="relative flex h-14 w-[220px] flex-col justify-center border-b border-[#9e9e9e] bg-[#eee] px-4 py-2">
+    <div className="flex items-center justify-between gap-4 border border-[#e0e0e0] p-4">
+      <div className="flex min-w-0 flex-1 items-center gap-4 sm:flex-none sm:gap-6">
+        <span className="shrink-0 font-heavy text-lg text-black">{label}</span>
+        <div className="relative flex h-14 min-w-0 flex-1 sm:w-[220px] sm:flex-none flex-col justify-center border-b border-[#9e9e9e] bg-[#eee] px-4 py-2">
           <span className="text-xs text-[#1d1d1d]">Age</span>
           <select
             defaultValue="0 years"
