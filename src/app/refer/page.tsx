@@ -73,17 +73,18 @@ const programs = [
 function HeroIllustration() {
   return (
     <div
-      className="relative h-[292px] w-[476px] shrink-0 overflow-clip"
+      className="relative aspect-[476/292] w-full max-w-[476px] overflow-clip min-[960px]:flex-1"
       aria-hidden="true"
     >
+      {/* Layer positions are percentages of the original 476x292 artboard so the composition scales intact. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/assets/hifi-refer-hero-layer3.svg"
         alt=""
         width="178.56"
         height="183.665"
-        className="absolute top-[22.776px] left-[59.5px] max-w-none"
-        style={{ width: "178.56px", height: "183.665px" }}
+        className="absolute max-w-none"
+        style={{ top: "7.8%", left: "12.5%", width: "37.51%", height: "62.9%" }}
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -91,8 +92,8 @@ function HeroIllustration() {
         alt=""
         width="126.714"
         height="130.826"
-        className="absolute top-[70.109px] left-[86.918px] max-w-none"
-        style={{ width: "126.714px", height: "130.826px" }}
+        className="absolute max-w-none"
+        style={{ top: "24.01%", left: "18.26%", width: "26.62%", height: "44.8%" }}
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -100,8 +101,7 @@ function HeroIllustration() {
         alt=""
         width="476.006"
         height="292.001"
-        className="absolute top-0 left-0 max-w-none"
-        style={{ width: "476.006px", height: "292.001px" }}
+        className="absolute inset-0 h-full w-full max-w-none"
       />
     </div>
   );
@@ -111,21 +111,21 @@ export default function ReferPage() {
   return (
     <PageShell active="refer">
       <section className="w-full bg-[#e3f3ed]">
-        <div className="mx-auto flex w-full max-w-[1440px] items-center gap-[60px] px-32 py-[30px]">
-          <div className="flex w-[567px] shrink-0 flex-col gap-8 text-[#363a61]">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-col items-start gap-10 px-6 py-10 min-[600px]:px-12 min-[960px]:flex-row min-[960px]:items-center min-[960px]:gap-[60px] min-[960px]:py-[30px] min-[1280px]:px-32">
+          <div className="flex w-full max-w-[567px] flex-col gap-8 text-[#363a61] min-[960px]:flex-1">
             <div className="flex flex-col gap-2 leading-[normal]">
-              <p className="font-black text-base tracking-[2.56px]">
+              <p className="font-black text-sm tracking-[2.56px] min-[600px]:text-base">
                 FOR PROFESSIONALS
               </p>
-              <h1 className="font-heavy w-[498px] text-[40px]">
+              <h1 className="font-heavy max-w-[498px] text-[32px] text-balance min-[600px]:text-[40px]">
                 Refer a family to a home visiting program
               </h1>
-              <p className="text-lg">
+              <p className="text-lg text-pretty">
                 Medical providers and social workers can connect families to
                 Colorado&apos;s home visiting programs with one short form.
               </p>
             </div>
-            <div className="flex items-center gap-10">
+            <div className="flex flex-col gap-4 self-stretch min-[600px]:flex-row min-[600px]:items-center min-[600px]:gap-10 min-[600px]:self-auto">
               <Button href="/refer/form" variant="navy" className="leading-4">
                 Start a referral
                 <Icon name="icon-east-white.svg" size={20} />
@@ -136,12 +136,12 @@ export default function ReferPage() {
         </div>
       </section>
 
-      <div className="flex flex-col items-center gap-2">
-        <section className="flex w-[1160px] flex-col gap-10 py-10">
-          <h2 className="font-heavy text-2xl leading-[normal] text-[#363a61]">
+      <div className="flex flex-col items-center gap-2 px-6">
+        <section className="flex w-full max-w-[1160px] flex-col gap-10 py-10">
+          <h2 className="font-heavy text-2xl leading-[normal] text-balance text-[#363a61]">
             How a referral works
           </h2>
-          <div className="flex w-full items-stretch gap-12">
+          <div className="grid w-full grid-cols-1 gap-6 min-[960px]:grid-cols-3 min-[960px]:gap-12">
             {steps.map((step) => (
               <article
                 key={step.title}
@@ -158,34 +158,34 @@ export default function ReferPage() {
           </div>
         </section>
 
-        <section className="flex w-[1160px] flex-col gap-10">
+        <section className="flex w-full max-w-[1160px] flex-col gap-10">
           <div className="flex flex-col gap-2 text-[#1d1d1d]">
-            <h2 className="font-heavy text-2xl leading-[normal]">
+            <h2 className="font-heavy text-2xl leading-[normal] text-balance">
               Home visiting programs you can refer to
             </h2>
             <p className="text-lg leading-6">
               A quick look at a few of the programs you can apply to here.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 gap-6 min-[960px]:grid-cols-3 min-[960px]:gap-12">
             {programs.map((p) => (
               <ProgramCard key={p.abbr} {...p} />
             ))}
           </div>
         </section>
 
-        <section className="w-[1170px] py-10">
-          <div className="flex items-center gap-6 rounded-2xl bg-[#f2c679] px-12 py-6 text-[#363a61]">
+        <section className="w-full max-w-[1170px] py-10">
+          <div className="flex flex-col items-stretch gap-6 rounded-2xl bg-[#f2c679] px-6 py-8 text-center text-[#363a61] min-[600px]:flex-row min-[600px]:items-center min-[600px]:px-12 min-[600px]:py-6 min-[600px]:text-left">
             <div className="flex min-w-0 flex-1 flex-col gap-2 leading-[normal]">
-              <h2 className="font-heavy text-2xl">Ready to refer a family?</h2>
-              <p className="text-lg">
+              <h2 className="font-heavy text-2xl text-balance">Ready to refer a family?</h2>
+              <p className="text-lg text-pretty">
                 The intake form takes just a couple of minutes.
               </p>
             </div>
             <Button
               href="/refer/form"
               variant="navy"
-              className="shrink-0 rounded-[4px]! leading-4"
+              className="shrink-0 justify-center rounded-[4px]! leading-4"
             >
               Start a referral
               <Icon name="icon-east-white.svg" size={20} />
