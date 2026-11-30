@@ -114,7 +114,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col items-end gap-6">
+        <div className="ml-auto flex flex-col items-end gap-6">
           <div className="flex w-[165px] flex-col items-end gap-1.5">
             <p className="w-full text-right text-base leading-[normal] tracking-[3.36px]">
               POWERED BY
