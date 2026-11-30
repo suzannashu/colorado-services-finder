@@ -185,14 +185,14 @@ export default function BrowsePage() {
     <PageShell active="browse">
       <FullBleed
         className="bg-[#e3f3ed] text-[#363a61]"
-        innerClassName="flex h-[353px] items-center justify-between gap-8 px-32"
+        innerClassName="flex flex-col gap-8 px-6 py-12 md:px-12 lg:h-[353px] lg:flex-row lg:items-center lg:justify-between lg:py-0 xl:px-32"
       >
-        <div className="flex w-[567px] shrink-0 flex-col gap-8">
+        <div className="flex w-full flex-col gap-8 lg:w-[567px] lg:shrink-0">
           <div className="flex flex-col gap-2">
-            <h1 className="w-[498px] font-heavy text-[40px] leading-[normal]">
+            <h1 className="max-w-[498px] text-balance font-heavy text-[32px] leading-[normal] md:text-[40px]">
               Explore programs that support your family
             </h1>
-            <p className="text-lg leading-[normal]">
+            <p className="text-pretty text-base leading-relaxed md:text-lg md:leading-[normal]">
               Each program has its own benefits, eligibility rules, and
               expectations. Review the details, or take the eligibility screener
               to see which ones fit your family.
@@ -209,7 +209,7 @@ export default function BrowsePage() {
           alt=""
           width={714}
           height={293}
-          className="h-[293px] w-[714px] shrink-0 object-contain"
+          className="h-auto w-full max-w-[714px] self-center object-contain lg:h-[293px] lg:min-w-0 lg:flex-1 lg:object-right"
         />
       </FullBleed>
 
