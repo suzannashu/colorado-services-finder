@@ -29,7 +29,7 @@ export function CareNeedsForm({
 
   return (
     <PageShell active="eligibility" borderedHeader className="bg-white">
-      <section className="flex flex-col items-center py-10">
+      <section className="flex flex-col items-center px-6 py-10">
         <div className="flex w-full max-w-[853px] flex-col gap-6">
           <Stepper current={4} />
           <div className="flex flex-col gap-3">
